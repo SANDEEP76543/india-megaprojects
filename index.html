@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Futuristic Tech Tracker | Sandeep Gupta</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #0f192b;
+      --card-hover: #15243d;
+      --border: #1e314d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --saffron: #f97316;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --navy: #0e1e38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px 16px 40px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Profile / Intro Card */
+    .profile-card {
+      background: linear-gradient(135deg, #101c33 0%, #081021 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .profile-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--saffron);
+      flex-shrink: 0;
+      background: var(--bg);
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .profile-info h2 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .profile-info h2 span {
+      color: var(--saffron);
+    }
+
+    .profile-info .tagline {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .profile-info p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .profile-links a {
+      background: #0b1424;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .profile-links a:hover {
+      background: var(--accent);
+      color: #070d19;
+      font-weight: 600;
+      border-color: var(--accent);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    header h1 span {
+      color: var(--saffron);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Filters & Controls */
+    .search-container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 16px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+
+    .btn:hover,
+    .btn.active {
+      background: var(--accent);
+      color: #070d19;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    /* Project Image Container */
+    .card-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background: #081121;
+      overflow: hidden;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .card:hover .card-img {
+      transform: scale(1.04);
+    }
+
+    /* Fallback stylized visual banner when image is not present */
+    .card-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #0f1c30 0%, #070f1d 100%);
+      color: var(--accent);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-fallback .badge {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .status-active {
+      background: rgba(34, 197, 94, 0.85);
+      color: #fff;
+      border: 1px solid #22c55e;
+    }
+
+    .status-dev {
+      background: rgba(234, 179, 8, 0.85);
+      color: #070d19;
+      border: 1px solid #eab308;
+    }
+
+    .status-planned {
+      background: rgba(56, 189, 248, 0.85);
+      color: #070d19;
+      border: 1px solid #38bdf8;
+    }
+
+    .card-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+      gap: 12px;
+    }
+
+    .project-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-height: 52px;
+      line-height: 1.45;
+    }
+
+    .meta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .meta-btn {
+      background: #0b1424;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .meta-btn strong {
+      color: var(--text);
+    }
+
+    .meta-btn:hover {
+      border-color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Introduction Card (sandeep76543.github.io style) -->
+    <section class="profile-card">
+      <img src="profile.jpg" alt="Sandeep Gupta" class="profile-img" onerror="this.src='https://via.placeholder.com/150/0f192b/f97316?text=SG';" />
+      <div class="profile-info">
+        <h2>Sandeep <span>Gupta</span></h2>
+        <p class="tagline">Defense, Space, High-Speed Rail &amp; Tech Researcher</p>
+        <p>B.Tech (Civil Engineering) | Diploma (Electronics &amp; Communication) | B.Lib.I.Sc. · Technical Researcher, Wikipedia Editor (SANDEEP76543) &amp; Builder tracking India's futuristic technology, defense, aerospace &amp; next-gen engineering projects.</p>
+        <div class="profile-links">
+          <a href="https://sandeep76543.github.io" target="_blank" rel="noopener">Portfolio ↗</a>
+          <a href="https://sandeep76543.github.io/BEML-B28-HSR-RESEARCH/" target="_blank" rel="noopener">BEML B28 Hub ↗</a>
+          <a href="https://instagram.com/imsandeepguptaa" target="_blank" rel="noopener">@imsandeepguptaa ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <header>
+      <h1>India <span>Futuristic Tech</span> Tracker</h1>
+      <p>Live interactive dashboard monitoring 20 next-gen Indian technology &amp; strategic megaprojects</p>
+    </header>
+
+    <div class="search-container">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search project name or sector (e.g. B35, AMCA, BAS, P-77)..."
+        oninput="renderProjects()"
+      />
+    </div>
+
+    <div class="controls">
+      <button class="btn active" onclick="setFilter('All', this)">All Projects (20)</button>
+      <button class="btn" onclick="setFilter('Under Development', this)">Under Development</button>
+      <button class="btn" onclick="setFilter('Testing / Trials', this)">Testing / Trials</button>
+      <button class="btn" onclick="setFilter('Planned / Tender', this)">Planned / Tender</button>
+      <button class="btn" onclick="sortByDate()">Sort by Issue Date ↓</button>
+    </div>
+
+    <div class="grid" id="projectGrid"></div>
+
+    <footer>
+      Curated &amp; Maintained by Sandeep Gupta · Hosted on GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const projects = [
+      {
+        name: "B35 & B28 Bullet Train Projects",
+        image: "file_data_e1aa55_original.jpg",
+        issueDate: "2024-10-15",
+        status: "Under Development",
+        badgeClass: "status-dev",
+        sector: "High-Speed Rail",
+        desc: "Next-generation aerodynamic bullet trains developed indigenously for India's upcoming bullet train corridors.",
+        link: "https://sandeep76543.github.io/BEML-B28-HSR-RESEARCH/"
+      },
+      {
+        name: "Bharatiya Antariksh Station (BAS)",
+        image: "S_XIW4s-kU.jpg",
+        issueDate: "2024-09-18",
+        status: "Planned / Tender",
+        badgeClass: "status-planned",
+        sector: "Space",
+        desc: "ISRO's 5-module space station in Low Earth Orbit. BAS-01 module by 2028; full operational station by 2035.",
+        link: "#"
+      },
+      {
+        name: "DRDO DURGA 2",
+        image: "3e0683-5-final.jpg",
+        issueDate: "2024-04-01",
+        status: "Testing / Trials",
+        badgeClass: "status-active",
+        sector: "Defense",
+        desc: "Directed Energy Weapon (~100 kW, ~5–10 km range, <5s engagement) for Indian Navy ships against drones & missiles.",
+        link: "#"
+      },
+      {
+        name: "AMCA (5th Gen Stealth Fighter)",
+        image: "resource_2ba572_new_version.jpg",
+        issueDate: "2024-03-07",
+        status: "Under Development",
+        badgeClass: "status-dev",
+        sector: "Aerospace",
+        desc: "Advanced Medium Combat Aircraft program featuring stealth geometry, internal weapons bay, and advanced avionics.",
+        link: "#"
+      },
+      {
+        name: "Project P-77 (SSN)",
+        image: "temp_6f9f9d_1.jpg",
+        issueDate: "2024-10-09",
+        status: "Under Development",
+        badgeClass: "status-dev",
+        sector: "Indian Navy",
+        desc: "Indigenous nuclear-powered attack submarines approved by CCS (Oct 2024), built at Ship Building Centre Visakhapatnam.",
+        link: "#"
+      },
+      {
+        name: "ISRO NGLV (Next Gen Launch Vehicle)",
+        image: "attachment_c2cc05_6.jpg",
+        issueDate: "2024-09-18",
+        status: "Under Development",
+        badgeClass: "status-dev",
+        sector: "Space",
+        desc: "Heavy-lift 3-stage rocket utilizing LOX-Methane. 30 t LEO expendable / 14 t reusable with vertical recovery.",
+        link: "#"
+      },
+      {
+        name: "Astrobase Spaer – Everest Engine",
+        image: "images/everest_engine.jpg",
+        issueDate: "2024-08-01",
+        status: "Under Development",
+        badgeClass: "status-dev",
+        sector: "Private Space",
+        desc: "Full-flow staged combustion engine producing 800 kN thrust using LOX + Methane propellants.",
+        link: "#"
+      },
+      {
+        name: "EtherealX – Razor Crest Mk-1",
+        image: "images/razor_crest.jpg",
+        issueDate: "2024-07-01",
+        status: "Under Development",
+        badgeClass: "status-dev",
+        sector: "Private Space",
+        desc: "68 m reusable medium-lift launch vehicle (24.8 t expendable / 8 t reusable LEO) with Stallion & Pegasus engines.",
+        link: "#"
+      },
+      {
+        name: "Gaganyaan Mission",
+        image: "images/gaganyaan.jpg",
+        issueDate: "2023-10-21",
+        status: "Testing / Trials",
+        badgeClass: "status-active",
+        sector: "Space",
+        desc: "India's human spaceflight program (2025–2027) featuring uncrewed testing ahead of crewed orbital missions.",
+        link: "#"
+      },
+      {
+        name: "Bharat Kusha Air Defence",
+        image: "images/bharat_kusha.jpg",
+        issueDate: "2023-09-15",
+        status: "Under Development",
+        badgeClass: "status-dev",
+        sector: "Air Defense",
+        desc: "Indigenous long-range air defence shield with M1 (40–100 km), M2 (100–200 km), and M3 (200–400 km) interceptors.",
+        link: "#"
+      },
+      {
+        name: "DRDO ET-LDHCM",
+        image: "images/et_ldhcm.jpg",
+        issueDate: "2024-11-01",
+        status: "Testing / Trials",
+        badgeClass: "status-active",
+        sector: "Defense",
+        desc: "Extended Trajectory Long Duration Hypersonic Cruise Missile developed by DRDO for strategic strikes.",
+        link: "#"
+      },
+      {
+        name: "Future Ready Combat Vehicle (FRCV)",
+        image: "images/frcv.jpg",
+        issueDate: "2024-09-03",
+        status: "Planned / Tender",
+        badgeClass: "status-planned",
+        sector: "Indian Army",
+        desc: "1,770 next-gen armored platforms (Make-I) in three phases. DAC AoN granted 3 Sept 2024.",
+        link: "#"
+      },
+      {
+        name: "Project P-18 Destroyer",
+        image: "images/p18_destroyer.jpg",
+        issueDate: "2024-12-01",
+        status: "Planned / Tender",
+        badgeClass: "status-planned",
+        sector: "Indian Navy",
+        desc: "Next-gen destroyer (~13,000–14,000 t displacement, up to 144 VLS missile cells) entering procurement clearances.",
+        link: "#"
+      },
+      {
+        name: "HAL CATS Warrior",
+        image: "images/cats_warrior.jpg",
+        issueDate: "2024-05-01",
+        status: "Under Development",
+        badgeClass: "status-dev",
+        sector: "Aerospace",
+        desc: "Unmanned combat aircraft (~3,000 kg MTOW, ~0.6–0.8 Mach speed, ~1,000 km combat radius) for multi-role strike.",
+        link: "#"
+      },
+      {
+        name: "DRDO Ghatak UCAV",
+        image: "images/ghatak_ucav.jpg",
+        issueDate: "2024-02-01",
+        status: "Under Development",
+        badgeClass: "status-dev",
+        sector: "Aerospace",
+        desc: "India's stealth UCAV flying wing (1,000+ km range, ~1,000 kg payload, ~0.8 Mach speed, ~12 km altitude).",
+        link: "#"
+      },
+      {
+        name: "AHTCE (120 kN Jet Engine)",
+        image: "images/ahtce_engine.jpg",
+        issueDate: "2024-06-01",
+        status: "Planned / Tender",
+        badgeClass: "status-planned",
+        sector: "Aerospace",
+        desc: "Advanced High Thrust Class Engine afterburning turbofan (120 kN thrust target) by DRDO with Safran tech partner.",
+        link: "#"
+      },
+      {
+        name: "India Semiconductor Mission",
+        image: "images/semiconductor_mission.jpg",
+        issueDate: "2024-02-29",
+        status: "Under Development",
+        badgeClass: "status-dev",
+        sector: "Semiconductors",
+        desc: "Tata × PSMC Dholera fab (₹91,526 Cr, 50k wafers/month, 300mm wafers, 20k+ skilled jobs).",
+        link: "#"
+      },
+      {
+        name: "Satellite Internet Race",
+        image: "images/satellite_internet.jpg",
+        issueDate: "2024-10-01",
+        status: "Planned / Tender",
+        badgeClass: "status-planned",
+        sector: "Telecom & Space",
+        desc: "Airtel × Eutelsat OneWeb (LEO) and Jio × SES (JioSpaceFiber O3b mPOWER MEO) satellite broadband rollout.",
+        link: "#"
+      },
+      {
+        name: "The Great Nicobar Project",
+        image: "images/great_nicobar.jpg",
+        issueDate: "2024-01-15",
+        status: "Planned / Tender",
+        badgeClass: "status-planned",
+        sector: "Infrastructure",
+        desc: "Strategic island development & infrastructure megaproject in the Andaman & Nicobar Islands.",
+        link: "#"
+      },
+      {
+        name: "S5-Class SSBN Submarine",
+        image: "images/s5_submarine.jpg",
+        issueDate: "2024-11-10",
+        status: "Planned / Tender",
+        badgeClass: "status-planned",
+        sector: "Indian Navy",
+        desc: "Nuclear-powered ballistic missile submarine (~13,500 t, 12–16 K-5/K-6 SLBMs, 5,000–8,000+ km range).",
+        link: "#"
+      }
+    ];
+
+    let currentFilter = "All";
+    let sortDesc = true;
+
+    function setFilter(status, btn) {
+      currentFilter = status;
+      document.querySelectorAll(".controls .btn").forEach(b => {
+        if (!b.textContent.includes("Sort")) b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      renderProjects();
+    }
+
+    function sortByDate() {
+      sortDesc = !sortDesc;
+      projects.sort((a, b) =>
+        sortDesc
+          ? new Date(b.issueDate) - new Date(a.issueDate)
+          : new Date(a.issueDate) - new Date(b.issueDate)
+      );
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("projectGrid");
+
+      const filtered = projects.filter(p => {
+        const matchStatus = currentFilter === "All" || p.status === currentFilter;
+        const matchName =
+          p.name.toLowerCase().includes(query) ||
+          p.sector.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query);
+        return matchStatus && matchName;
+      });
+
+      grid.innerHTML = filtered
+        .map(
+          p => `
+        <div class="card">
+          <div class="card-img-wrapper">
+            <img class="card-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="card-fallback" style="display:none;">
+              <span style="font-size: 1.8rem; margin-bottom: 6px;">🚀</span>
+              <strong style="color:#fff; font-size:0.9rem;">${p.name}</strong>
+              <span class="badge">${p.sector}</span>
+            </div>
+            <span class="status-badge ${p.badgeClass}">${p.status}</span>
+          </div>
+          <div class="card-content">
+            <div>
+              <div class="project-name">${p.name}</div>
+              <p class="desc">${p.desc}</p>
+            </div>
+            <div class="meta-buttons">
+              <button class="meta-btn"><strong>Sector:</strong> ${p.sector}</button>
+              <button class="meta-btn"><strong>Issue:</strong> ${p.issueDate}</button>
+              <a class="meta-btn" href="${p.link}" target="_blank" rel="noopener"><strong>Details ↗</strong></a>
+            </div>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    renderProjects();
+  </script>
+</body>
+</html>
