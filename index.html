@@ -3,34 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>India Futuristic Tech Tracker | Sandeep Gupta</title>
+  <title>India.Megaprojects — Futuristic Tech Tracker | Sandeep Gupta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070d19;
-      --card: #0f192b;
-      --card-hover: #15243d;
-      --border: #1e314d;
-      --text: #e2e8f0;
+      --bg: #050a14;
+      --surface: #0b1220;
+      --card: #0f172a;
+      --card-hover: #131e36;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.4);
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --saffron: #f97316;
       --green: #22c55e;
-      --yellow: #eab308;
-      --navy: #0e1e38;
+      --yellow: #f59e0b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top right, rgba(249, 115, 22, 0.08), transparent 35%),
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 40%),
+        var(--bg);
       color: var(--text);
-      padding: 16px 16px 40px;
+      padding: 20px 16px 48px;
       line-height: 1.5;
+      min-height: 100vh;
     }
 
     .container {
@@ -38,57 +46,57 @@
       margin: 0 auto;
     }
 
-    /* Profile / Intro Card */
+    /* Profile Header */
     .profile-card {
-      background: linear-gradient(135deg, #101c33 0%, #081021 100%);
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      padding: 22px 24px;
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       margin-bottom: 28px;
       flex-wrap: wrap;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
     }
 
     .profile-img {
-      width: 100px;
-      height: 100px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--saffron);
+      border: 2px solid var(--saffron);
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.25);
       flex-shrink: 0;
-      background: var(--bg);
     }
 
     .profile-info {
       flex: 1;
-      min-width: 250px;
+      min-width: 240px;
     }
 
     .profile-info h2 {
-      font-size: 1.5rem;
-      color: #fff;
-      margin-bottom: 4px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .profile-info h2 span {
       color: var(--saffron);
     }
 
-    .profile-info .tagline {
+    .tagline {
       color: var(--accent);
+      font-size: 0.85rem;
       font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
+      margin: 2px 0 6px;
     }
 
-    .profile-info p {
+    .profile-info p.bio {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       margin-bottom: 12px;
-      line-height: 1.45;
+      max-width: 720px;
     }
 
     .profile-links {
@@ -98,34 +106,33 @@
     }
 
     .profile-links a {
-      background: #0b1424;
-      border: 1px solid var(--border);
-      color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--text);
       text-decoration: none;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 500;
-      transition: 0.2s;
+      transition: all 0.2s ease;
     }
 
     .profile-links a:hover {
       background: var(--accent);
-      color: #070d19;
-      font-weight: 600;
+      color: #050a14;
       border-color: var(--accent);
     }
 
+    /* Hero Title */
     header {
       text-align: center;
       margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
     }
 
     header h1 {
-      font-size: 1.8rem;
-      color: #fff;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
       margin-bottom: 6px;
     }
 
@@ -135,31 +142,56 @@
 
     header p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
-    /* Filters & Controls */
-    .search-container {
-      width: 100%;
-      max-width: 500px;
-      margin: 0 auto 16px;
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Search & Controls */
     .search-box {
       width: 100%;
+      max-width: 540px;
+      margin: 0 auto 14px;
+      display: block;
       padding: 12px 16px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--surface);
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       outline: none;
-      transition: 0.2s;
+      transition: border-color 0.2s;
     }
 
     .search-box:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
     }
 
     .controls {
@@ -171,30 +203,33 @@
     }
 
     .btn {
-      background: var(--card);
-      color: var(--text);
+      background: var(--surface);
+      color: var(--muted);
       border: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
-      font-weight: 500;
+      transition: all 0.2s;
     }
 
-    .btn:hover,
+    .btn:hover {
+      color: #fff;
+      border-color: var(--border-accent);
+    }
+
     .btn.active {
       background: var(--accent);
-      color: #070d19;
+      color: #050a14;
       border-color: var(--accent);
-      font-weight: 600;
     }
 
     /* Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
     }
 
     .card {
@@ -204,60 +239,67 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s, border-color 0.25s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
-      border-color: var(--accent);
+      border-color: var(--border-accent);
       background: var(--card-hover);
     }
 
-    /* Project Image Container */
     .card-img-wrapper {
       position: relative;
       width: 100%;
-      height: 180px;
-      background: #081121;
+      height: 175px;
+      background: #070d19;
       overflow: hidden;
+      border-bottom: 1px solid var(--border);
     }
 
     .card-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s;
+      display: block;
+      transition: transform 0.35s ease;
     }
 
     .card:hover .card-img {
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
 
-    /* Fallback stylized visual banner when image is not present */
+    /* Clean Tech Grid Fallback */
     .card-fallback {
       width: 100%;
       height: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      background: linear-gradient(135deg, #0f1c30 0%, #070f1d 100%);
-      color: var(--accent);
-      font-size: 0.8rem;
+      padding: 16px;
       text-align: center;
-      padding: 20px;
-      border-bottom: 1px solid var(--border);
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-color: #081020;
     }
 
-    .card-fallback .badge {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      margin-top: 6px;
-      font-weight: 600;
+    .fallback-sector {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .fallback-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      max-width: 90%;
     }
 
     .status-badge {
@@ -265,99 +307,109 @@
       top: 12px;
       right: 12px;
       padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       backdrop-filter: blur(8px);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
 
     .status-active {
-      background: rgba(34, 197, 94, 0.85);
-      color: #fff;
-      border: 1px solid #22c55e;
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.5);
     }
 
     .status-dev {
-      background: rgba(234, 179, 8, 0.85);
-      color: #070d19;
-      border: 1px solid #eab308;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.5);
     }
 
     .status-planned {
-      background: rgba(56, 189, 248, 0.85);
-      color: #070d19;
-      border: 1px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.5);
     }
 
     .card-content {
       padding: 16px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       flex-grow: 1;
       gap: 12px;
     }
 
     .project-name {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 4px;
+      line-height: 1.3;
     }
 
     .desc {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: var(--muted);
-      min-height: 52px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    .meta-buttons {
+    .meta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
-    .meta-btn {
-      background: #0b1424;
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
-      font-size: 0.74rem;
-      cursor: pointer;
+      font-size: 0.72rem;
       text-decoration: none;
     }
 
-    .meta-btn strong {
+    .meta-pill strong {
       color: var(--text);
+      font-weight: 600;
     }
 
-    .meta-btn:hover {
+    a.meta-pill:hover {
       border-color: var(--accent);
+      color: var(--accent);
     }
 
     footer {
       text-align: center;
       margin-top: 40px;
-      font-size: 0.82rem;
-      color: var(--muted);
+      padding-top: 18px;
       border-top: 1px solid var(--border);
-      padding-top: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .profile-links {
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Introduction Card (sandeep76543.github.io style) -->
     <section class="profile-card">
-      <img src="profile.jpg" alt="Sandeep Gupta" class="profile-img" onerror="this.src='https://via.placeholder.com/150/0f192b/f97316?text=SG';" />
+      <img src="profile.jpg" alt="Sandeep Gupta" class="profile-img" onerror="this.style.display='none';" />
       <div class="profile-info">
         <h2>Sandeep <span>Gupta</span></h2>
-        <p class="tagline">Defense, Space, High-Speed Rail &amp; Tech Researcher</p>
-        <p>B.Tech | Diploma· Technical Researcher, Wikipedia Editor (SANDEEP76543) &amp; Builder tracking India's futuristic technology, defense, aerospace &amp; next-gen engineering projects.</p>
+        <div class="tagline">Defense, Space, High-Speed Rail &amp; Tech Researcher</div>
+        <p class="bio">B.Tech · Diploma . | Wikipedia Editor (SANDEEP76543) tracking India's ambitious defense, aerospace, space &amp; next-gen infrastructure programs.</p>
         <div class="profile-links">
           <a href="https://sandeep76543.github.io" target="_blank" rel="noopener">Portfolio ↗</a>
           <a href="https://sandeep76543.github.io/BEML-B28-HSR-RESEARCH/" target="_blank" rel="noopener">BEML B28 Hub ↗</a>
@@ -367,22 +419,22 @@
     </section>
 
     <header>
-      <h1>India <span>Futuristic Tech</span> Tracker</h1>
-      <p>Live interactive dashboard monitoring 20 next-gen Indian technology &amp; strategic megaprojects</p>
+      <h1>India.<span>Megaprojects</span></h1>
+      <p>Live dashboard tracking 20 next-generation Indian strategic &amp; futuristic technology programs</p>
     </header>
 
-    <div class="search-container">
-      <input
-        type="text"
-        id="searchInput"
-        class="search-box"
-        placeholder="Search project name or sector (e.g. B35, AMCA, BAS, P-77)..."
-        oninput="renderProjects()"
-      />
-    </div>
+    <section class="stats-bar" id="statsBar"></section>
+
+    <input
+      type="text"
+      id="searchInput"
+      class="search-box"
+      placeholder="Search project, sector or tech (e.g. AMCA, B28, BAS, P-77)..."
+      oninput="renderProjects()"
+    />
 
     <div class="controls">
-      <button class="btn active" onclick="setFilter('All', this)">All Projects (20)</button>
+      <button class="btn active" onclick="setFilter('All', this)">All Projects</button>
       <button class="btn" onclick="setFilter('Under Development', this)">Under Development</button>
       <button class="btn" onclick="setFilter('Testing / Trials', this)">Testing / Trials</button>
       <button class="btn" onclick="setFilter('Planned / Tender', this)">Planned / Tender</button>
@@ -397,30 +449,31 @@
   </div>
 
   <script>
+    // Apni photos repo ke "images/" folder mein exact inhi naamon se upload karna
     const projects = [
       {
         name: "B35 & B28 Bullet Train Projects",
-        image: "file_data_e1aa55_original.jpg",
+        image: "images/b28.jpg",
         issueDate: "2024-10-15",
         status: "Under Development",
         badgeClass: "status-dev",
         sector: "High-Speed Rail",
-        desc: "Next-generation aerodynamic bullet trains developed indigenously for India's upcoming bullet train corridors.",
+        desc: "Next-generation aerodynamic bullet trains developed indigenously for India's upcoming high-speed rail corridors.",
         link: "https://sandeep76543.github.io/BEML-B28-HSR-RESEARCH/"
       },
       {
         name: "Bharatiya Antariksh Station (BAS)",
-        image: "S_XIW4s-kU.jpg",
+        image: "images/bas.jpg",
         issueDate: "2024-09-18",
         status: "Planned / Tender",
         badgeClass: "status-planned",
         sector: "Space",
-        desc: "ISRO's 5-module space station in Low Earth Orbit. BAS-01 module by 2028; full operational station by 2035.",
+        desc: "ISRO's 5-module space station in Low Earth Orbit. BAS-01 target: 2028; full operational station by 2035.",
         link: "#"
       },
       {
         name: "DRDO DURGA 2",
-        image: "3e0683-5-final.jpg",
+        image: "images/durga2.jpg",
         issueDate: "2024-04-01",
         status: "Testing / Trials",
         badgeClass: "status-active",
@@ -429,8 +482,8 @@
         link: "#"
       },
       {
-        name: "AMCA (5th Generation Stealth Fighter)",
-        image: "resource_2ba572_new_version.jpg",
+        name: "AMCA (5th Gen Stealth Fighter)",
+        image: "images/amca.jpg",
         issueDate: "2024-03-07",
         status: "Under Development",
         badgeClass: "status-dev",
@@ -440,17 +493,17 @@
       },
       {
         name: "Project P-77 (SSN)",
-        image: "temp_6f9f9d_1.jpg",
+        image: "images/p77.jpg",
         issueDate: "2024-10-09",
         status: "Under Development",
         badgeClass: "status-dev",
         sector: "Indian Navy",
-        desc: "Indigenous nuclear-powered attack submarines approved by CCS (Oct 2024), built at Ship Building Centre Visakhapatnam.",
+        desc: "2 indigenous nuclear-powered attack submarines approved by CCS (Oct 2024), built at SBC Visakhapatnam.",
         link: "#"
       },
       {
         name: "ISRO NGLV (Next Gen Launch Vehicle)",
-        image: "attachment_c2cc05_6.jpg",
+        image: "images/nglv.jpg",
         issueDate: "2024-09-18",
         status: "Under Development",
         badgeClass: "status-dev",
@@ -460,7 +513,7 @@
       },
       {
         name: "Astrobase Spaer – Everest Engine",
-        image: "images/everest_engine.jpg",
+        image: "images/everest.jpg",
         issueDate: "2024-08-01",
         status: "Under Development",
         badgeClass: "status-dev",
@@ -470,7 +523,7 @@
       },
       {
         name: "EtherealX – Razor Crest Mk-1",
-        image: "images/razor_crest.jpg",
+        image: "images/razorcrest.jpg",
         issueDate: "2024-07-01",
         status: "Under Development",
         badgeClass: "status-dev",
@@ -490,7 +543,7 @@
       },
       {
         name: "Bharat Kusha Air Defence",
-        image: "images/bharat_kusha.jpg",
+        image: "images/kusha.jpg",
         issueDate: "2023-09-15",
         status: "Under Development",
         badgeClass: "status-dev",
@@ -500,7 +553,7 @@
       },
       {
         name: "DRDO ET-LDHCM",
-        image: "images/et_ldhcm.jpg",
+        image: "images/etldhcm.jpg",
         issueDate: "2024-11-01",
         status: "Testing / Trials",
         badgeClass: "status-active",
@@ -515,12 +568,12 @@
         status: "Planned / Tender",
         badgeClass: "status-planned",
         sector: "Indian Army",
-        desc: "1,770 next-gen armored platforms (Make-I) in three phases. DAC AoN granted 3 Sept 2024.",
+        desc: "1,770 next-gen armoured platforms (Make-I) in three phases. DAC AoN granted 3 Sept 2024.",
         link: "#"
       },
       {
         name: "Project P-18 Destroyer",
-        image: "images/p18_destroyer.jpg",
+        image: "images/p18.jpg",
         issueDate: "2024-12-01",
         status: "Planned / Tender",
         badgeClass: "status-planned",
@@ -530,7 +583,7 @@
       },
       {
         name: "HAL CATS Warrior",
-        image: "images/cats_warrior.jpg",
+        image: "images/cats.jpg",
         issueDate: "2024-05-01",
         status: "Under Development",
         badgeClass: "status-dev",
@@ -540,7 +593,7 @@
       },
       {
         name: "DRDO Ghatak UCAV",
-        image: "images/ghatak_ucav.jpg",
+        image: "images/ghatak.jpg",
         issueDate: "2024-02-01",
         status: "Under Development",
         badgeClass: "status-dev",
@@ -550,17 +603,17 @@
       },
       {
         name: "AHTCE (120 kN Jet Engine)",
-        image: "images/ahtce_engine.jpg",
+        image: "images/ahtce.jpg",
         issueDate: "2024-06-01",
         status: "Planned / Tender",
         badgeClass: "status-planned",
         sector: "Aerospace",
-        desc: "Advanced High Thrust Class Engine afterburning turbofan (120 kN thrust target) by DRDO with Safran tech partner.",
+        desc: "Advanced High Thrust Class Engine afterburning turbofan (120 kN target thrust) by DRDO with Safran tech partner.",
         link: "#"
       },
       {
         name: "India Semiconductor Mission",
-        image: "images/semiconductor_mission.jpg",
+        image: "images/semiconductor.jpg",
         issueDate: "2024-02-29",
         status: "Under Development",
         badgeClass: "status-dev",
@@ -570,7 +623,7 @@
       },
       {
         name: "Satellite Internet Race",
-        image: "images/satellite_internet.jpg",
+        image: "images/satnet.jpg",
         issueDate: "2024-10-01",
         status: "Planned / Tender",
         badgeClass: "status-planned",
@@ -580,7 +633,7 @@
       },
       {
         name: "The Great Nicobar Project",
-        image: "images/great_nicobar.jpg",
+        image: "images/nicobar.jpg",
         issueDate: "2024-01-15",
         status: "Planned / Tender",
         badgeClass: "status-planned",
@@ -590,7 +643,7 @@
       },
       {
         name: "S5-Class SSBN Submarine",
-        image: "images/s5_submarine.jpg",
+        image: "images/s5.jpg",
         issueDate: "2024-11-10",
         status: "Planned / Tender",
         badgeClass: "status-planned",
@@ -602,6 +655,20 @@
 
     let currentFilter = "All";
     let sortDesc = true;
+
+    function renderStats() {
+      const total = projects.length;
+      const dev = projects.filter(p => p.status === "Under Development").length;
+      const testing = projects.filter(p => p.status === "Testing / Trials").length;
+      const planned = projects.filter(p => p.status === "Planned / Tender").length;
+
+      document.getElementById("statsBar").innerHTML = `
+        <div class="stat-box"><div class="num">${total}</div><div class="lbl">Total Projects</div></div>
+        <div class="stat-box"><div class="num" style="color:#fbbf24;">${dev}</div><div class="lbl">In Development</div></div>
+        <div class="stat-box"><div class="num" style="color:#4ade80;">${testing}</div><div class="lbl">Testing / Trials</div></div>
+        <div class="stat-box"><div class="num" style="color:#7dd3fc;">${planned}</div><div class="lbl">Planned / Tender</div></div>
+      `;
+    }
 
     function setFilter(status, btn) {
       currentFilter = status;
@@ -642,21 +709,18 @@
           <div class="card-img-wrapper">
             <img class="card-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="card-fallback" style="display:none;">
-              <span style="font-size: 1.8rem; margin-bottom: 6px;">🚀</span>
-              <strong style="color:#fff; font-size:0.9rem;">${p.name}</strong>
-              <span class="badge">${p.sector}</span>
+              <div class="fallback-sector">${p.sector}</div>
+              <div class="fallback-title">${p.name}</div>
             </div>
             <span class="status-badge ${p.badgeClass}">${p.status}</span>
           </div>
           <div class="card-content">
-            <div>
-              <div class="project-name">${p.name}</div>
-              <p class="desc">${p.desc}</p>
-            </div>
-            <div class="meta-buttons">
-              <button class="meta-btn"><strong>Sector:</strong> ${p.sector}</button>
-              <button class="meta-btn"><strong>Issue:</strong> ${p.issueDate}</button>
-              <a class="meta-btn" href="${p.link}" target="_blank" rel="noopener"><strong>Details ↗</strong></a>
+            <div class="project-name">${p.name}</div>
+            <p class="desc">${p.desc}</p>
+            <div class="meta-row">
+              <span class="meta-pill"><strong>Sector:</strong> ${p.sector}</span>
+              <span class="meta-pill"><strong>Issue:</strong> ${p.issueDate}</span>
+              <a class="meta-pill" href="${p.link}" target="_blank" rel="noopener"><strong>Details ↗</strong></a>
             </div>
           </div>
         </div>
@@ -665,6 +729,7 @@
         .join("");
     }
 
+    renderStats();
     renderProjects();
   </script>
 </body>
